@@ -102,6 +102,23 @@
   .credits { margin-top: 28px; font-size: 12px; color: var(--muted); }
   .credits summary { cursor: pointer; }
 
+  /* Phones: choosing a book shows its cover over the whole screen for a moment, then the list. */
+  .splash { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px); background: rgb(8 12 10 / .9);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; animation: splash-in .35s ease both; }
+  .splash[hidden] { display: none; }
+  .splash.out { animation: splash-out .3s ease both; }
+  .splash .sc { width: min(100%, calc((100vh - 140px) * .714)); }
+  .splash .sc svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 40px rgb(0 0 0 / .5)); }
+  .splash button { border: 0; border-radius: 999px; padding: 12px 26px; font: inherit; font-weight: 600; font-size: 16px; background: #e8c77a; color: #1b1b1b; cursor: pointer; }
+  .splash .timer { width: 120px; height: 3px; border-radius: 999px; background: rgb(255 255 255 / .2); overflow: hidden; }
+  .splash .timer span { display: block; height: 100%; background: #e8c77a; animation: splash-bar var(--wait) linear both; }
+  @keyframes splash-in { from { opacity: 0; transform: scale(.96); } }
+  @keyframes splash-out { to { opacity: 0; transform: scale(1.02); } }
+  @keyframes splash-bar { from { width: 0; } to { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .splash, .splash.out { animation: none; } }
+  .bookhead .cv { cursor: pointer; }
+
   .aside { display: none; }
   @media (min-width: 980px) {
     .page { display: grid; grid-template-columns: 330px 1fr; column-gap: 40px; padding-top: 16px; }
@@ -120,6 +137,7 @@
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="Kitob muqovasi" hidden><div class="sc" id="splashcover"></div><button type="button" id="splashgo">Davom etiş</button><div class="timer" aria-hidden="true"><span></span></div></div>
 <div class="page">
   <header class="brand">
     <span class="mark ar" aria-hidden="true">ع</span>
@@ -254,6 +272,8 @@ $("tabs").addEventListener("click", (e) => {
   history.replaceState(null, "", `#kitob=${tab}`);
   $("q").value = "";
   tabs(); list();
+  // A real tap (detail > 0), not the arrow keys, which also go through click().
+  if (e.detail > 0) openSplash(tab);
 });
 $("tabs").addEventListener("keydown", (e) => {
   if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
@@ -264,6 +284,35 @@ $("tabs").addEventListener("keydown", (e) => {
 });
 $("q").addEventListener("input", list);
 $("clear").addEventListener("click", () => { $("q").value = ""; list(); $("q").focus(); });
+
+// Phones only (the desktop shows the cover beside the list): a tapped book opens with its cover, then the list.
+const WAIT = 2600;
+let splashTimer = 0;
+const phone = () => matchMedia("(max-width: 979px)").matches;
+function closeSplash() {
+  const s = $("splash");
+  if (s.hidden || s.classList.contains("out")) return;
+  clearTimeout(splashTimer);
+  s.classList.add("out");
+  const done = () => { s.hidden = true; s.classList.remove("out"); $(`tab-${tab}`)?.focus({ preventScroll: true }); };
+  // A timer, not animationend: a background tab may never run the fade, and the cover must still go.
+  setTimeout(done, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300);
+}
+function openSplash(key) {
+  if (!phone() || key === "prep") return;
+  const s = $("splash");
+  $("splashcover").innerHTML = covers[key.slice(1)];
+  s.style.setProperty("--wait", `${WAIT}ms`);
+  s.hidden = false;
+  const bar = s.querySelector(".timer span");
+  bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+  $("splashgo").focus({ preventScroll: true });
+  clearTimeout(splashTimer);
+  splashTimer = setTimeout(closeSplash, WAIT);
+}
+$("splash").addEventListener("click", closeSplash);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSplash(); });
+$("list").addEventListener("click", (e) => { if (e.target.closest(".bookhead .cv")) openSplash(tab); });
 
 stats(); hero(); tabs(); list();
 // Back from a lesson: show its book with the lesson in view.
