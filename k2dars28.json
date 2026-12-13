@@ -121,7 +121,7 @@
               "tr": "aṭ-ṭullābu nasū kutubahum."
             }
           ],
-          "split": 3
+          "split": 2
         }
       ],
       "refs": [
@@ -299,7 +299,7 @@
               "tr": "lam ansa darsī."
             }
           ],
-          "split": 3
+          "split": 2
         }
       ],
       "quiz": [
@@ -434,8 +434,7 @@
               "ar": "لَا تَنْسَ الْهَدِيَّةَ.",
               "tr": "lā tansa l-hadiyyata."
             }
-          ],
-          "split": 3
+          ]
         }
       ],
       "refs": [

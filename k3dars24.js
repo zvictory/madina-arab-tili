@@ -121,7 +121,7 @@ window.LESSON = {
        "tr": "raʾaytu ḥmirāra wajhihi."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

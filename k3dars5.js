@@ -259,7 +259,7 @@ window.LESSON = {
        "tr": "zāda, zāʾidun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l5-p4",
@@ -287,7 +287,7 @@ window.LESSON = {
        "tr": "raʾaytu sāqiyan."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -432,7 +432,7 @@ window.LESSON = {
        "tr": "bāʿa, mabīʿun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l5-p6",
@@ -459,8 +459,7 @@ window.LESSON = {
        "ar": "أَنْتَ مَدْعُوٌّ إِلَى الْعَشَاءِ.",
        "tr": "anta madʿuwwun ilā l-ʿashāʾi."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

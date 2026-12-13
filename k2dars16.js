@@ -98,7 +98,7 @@ window.LESSON = {
        "tr": "nurīdu aqlāman."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l16-p2",
@@ -319,7 +319,7 @@ window.LESSON = {
        "tr": "saʾaltu ʿamran."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "quiz": [
@@ -447,8 +447,7 @@ window.LESSON = {
        "ar": "هٰذِهِ الزَّهْرَةُ حَمْرَاءُ.",
        "tr": "hādhihi z-zahratu ḥamrāʾu."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b2l16-p7",

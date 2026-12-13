@@ -125,7 +125,7 @@ window.LESSON = {
        "tr": "afhama bilālun ibrāhīma d-darsa."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

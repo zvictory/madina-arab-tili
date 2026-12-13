@@ -121,7 +121,7 @@ window.LESSON = {
        "tr": "rudda ʿalā suʾālī."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

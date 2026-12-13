@@ -94,7 +94,7 @@ window.LESSON = {
        "tr": "lā tatakāsal."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l21-p2",
@@ -122,7 +122,7 @@ window.LESSON = {
        "tr": "tanāwama l-waladu."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -428,7 +428,7 @@ window.LESSON = {
        "tr": "raʾaytu rajulan aʿraja."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l21-p6",

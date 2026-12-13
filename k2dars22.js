@@ -56,8 +56,7 @@ window.LESSON = {
        "ar": "أَدْرُسُ الْعَرَبِيَّةَ لِأَفْهَمَ الْقُرْآنَ.",
        "tr": "adrusu l-ʿarabiyyata li-afhama l-qurʾāna."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b2l22-p2",

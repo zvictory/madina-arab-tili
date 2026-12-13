@@ -116,8 +116,7 @@ window.LESSON = {
        "ar": "هُمْ أَكْبَرُ مِنَّا سِنًّا.",
        "tr": "hum akbaru minnā sinnan."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [
@@ -420,8 +419,7 @@ window.LESSON = {
        "ar": "فِي الْفَرِيقِ عِشْرُونَ لَاعِبًا.",
        "tr": "fī l-farīqi ʿishrūna lāʿiban."
       }
-     ],
-     "split": 2
+     ]
     },
     {
      "id": "b2l3-p6",
@@ -566,7 +564,7 @@ window.LESSON = {
        "tr": "dhahaba ilā makkata fī sh-shahri l-khāmisi."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l3-p8",
@@ -589,7 +587,7 @@ window.LESSON = {
        "tr": "fī l-faṣli ṭālibāni min faransā, ayyuhumā akhūka?"
       }
      ],
-     "split": 2
+     "split": 1
     }
    ],
    "refs": [

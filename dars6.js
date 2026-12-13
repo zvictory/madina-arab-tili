@@ -245,7 +245,7 @@ window.LESSON = {
        "tr": "al-baytu jadīdun wa-s-sayyāratu jadīdatun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "l6-p3",
@@ -425,7 +425,7 @@ window.LESSON = {
        "tr": "al-udhunu ṣaghīratun wa-l-anfu kabīrun."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

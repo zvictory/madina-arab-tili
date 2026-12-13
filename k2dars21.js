@@ -99,7 +99,7 @@ window.LESSON = {
        "tr": "lam afhami l-farqa."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l21-p2",
@@ -391,8 +391,7 @@ window.LESSON = {
        "ar": "وَلَمَّا يَدْخُلِ الْإِيمَانُ فِي قُلُوبِكُمْ.",
        "tr": "wa-lammā yadkhuli l-īmānu fī qulūbikum."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

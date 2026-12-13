@@ -120,7 +120,7 @@ window.LESSON = {
        "tr": "hādhā baytu mudarrisin."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -261,7 +261,7 @@ window.LESSON = {
        "tr": "nādā l-mudarrisu: yā waladu."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l8-p4",
@@ -289,7 +289,7 @@ window.LESSON = {
        "tr": "taʿālayna yā akhawātu."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l8-p5",
@@ -317,7 +317,7 @@ window.LESSON = {
        "tr": "lā taʾtinī ghadan."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

@@ -94,7 +94,7 @@ window.LESSON = {
        "tr": "istaghfiri llāha yā akhī."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l25-p2",
@@ -597,8 +597,7 @@ window.LESSON = {
        "ar": "جَعَلَ حَامِدٌ يَضْرِبُنِي.",
        "tr": "jaʿala ḥāmidun yaḍribunī."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b3l25-p8",

@@ -238,8 +238,7 @@ window.LESSON = {
        "ar": "فِي الْمَسْجِدِ خَمْسُونَ رَجُلًا.",
        "tr": "fī l-masjidi khamsūna rajulan."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b2l23-p4",
@@ -403,7 +402,7 @@ window.LESSON = {
        "tr": "rajaʿa baʿda arbaʿīna thāniyatan."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l23-p6",

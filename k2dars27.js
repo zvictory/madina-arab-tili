@@ -94,7 +94,7 @@ window.LESSON = {
        "tr": "zurnā l-madīnata."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l27-p2",
@@ -235,7 +235,7 @@ window.LESSON = {
        "tr": "lam aqul shayʾan."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l27-p4",

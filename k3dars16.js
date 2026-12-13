@@ -293,7 +293,7 @@ window.LESSON = {
        "tr": "hannaʾa, tahniʾatun."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

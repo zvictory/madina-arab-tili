@@ -96,8 +96,7 @@ window.LESSON = {
        "tr": "hādhā masjidun.",
        "uz": "Bu masjid."
       }
-     ],
-     "split": 2
+     ]
     }
    ],
    "quiz": [
@@ -369,7 +368,7 @@ window.LESSON = {
        "uz": "Yöq, bu masjid."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "quiz": [

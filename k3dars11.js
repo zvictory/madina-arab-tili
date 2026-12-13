@@ -117,7 +117,7 @@ window.LESSON = {
        "tr": "ʿindanā sayyāratun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l11-p3",
@@ -280,7 +280,7 @@ window.LESSON = {
        "tr": "mā smuka? ḥāmidun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l11-p5",
@@ -308,7 +308,7 @@ window.LESSON = {
        "tr": "al-ḥamdu li-llāhi."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -422,7 +422,7 @@ window.LESSON = {
        "tr": "nāfidhatāhu maftūḥatāni."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l11-p7",
@@ -449,8 +449,7 @@ window.LESSON = {
        "ar": "بِنْتَاهُمَا مُدَرِّسَتَانِ.",
        "tr": "bintāhumā mudarrisatāni."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

@@ -498,7 +498,7 @@ window.LESSON = {
        "tr": "hādhā baytu qāḍin."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -691,7 +691,7 @@ window.LESSON = {
        "tr": "lam aḥujja."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

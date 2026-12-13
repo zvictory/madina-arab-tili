@@ -84,7 +84,7 @@ window.LESSON = {
        "tr": "sayyāratuhā jadīdatun."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "l10-p2",
@@ -228,7 +228,7 @@ window.LESSON = {
        "tr": "abī fī l-bayti."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

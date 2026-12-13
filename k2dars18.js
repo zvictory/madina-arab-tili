@@ -462,7 +462,7 @@ window.LESSON = {
        "tr": "khudh kitābī hādhā."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

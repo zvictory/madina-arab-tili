@@ -367,7 +367,7 @@ window.LESSON = {
        "tr": "al-fatātu llatī dhahabat ilā l-madrasati min sūriyā."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "l12-p6",

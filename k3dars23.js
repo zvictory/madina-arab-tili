@@ -94,7 +94,7 @@ window.LESSON = {
        "tr": "ikhtar kitāban."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l23-p2",
@@ -117,7 +117,7 @@ window.LESSON = {
        "tr": "al-mumtaḥanūna fī l-faṣli."
       }
      ],
-     "split": 2
+     "split": 1
     }
    ],
    "refs": [
@@ -268,7 +268,7 @@ window.LESSON = {
        "tr": "ittafaqnā ʿalā dhālika."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l23-p4",

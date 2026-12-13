@@ -122,7 +122,7 @@ window.LESSON = {
        "tr": "taṭmaʾinnu l-qulūbu bi-dhikri llāhi."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -481,8 +481,7 @@ window.LESSON = {
        "ar": "رَبِّ اغْفِرْ لِي.",
        "tr": "rabbi ghfir lī."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [
@@ -649,8 +648,7 @@ window.LESSON = {
        "ar": "اُحْجُجْ يَا أَخِي.",
        "tr": "uḥjuj yā akhī."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

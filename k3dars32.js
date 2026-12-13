@@ -84,7 +84,7 @@ window.LESSON = {
        "tr": "iftaḥi n-nawāfidha illā l-akhīrata."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "b3l32-p2",
@@ -268,7 +268,7 @@ window.LESSON = {
        "tr": "lā naʿbudu illā iyyāhu."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -412,7 +412,7 @@ window.LESSON = {
        "tr": "najaḥa ṭ-ṭullābu siwā ḥāmidin."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l32-p6",

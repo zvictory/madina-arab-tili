@@ -115,7 +115,7 @@ window.LESSON = {
        "tr": "ijlis ḥaythu shiʾta."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -261,7 +261,7 @@ window.LESSON = {
        "tr": "mashaytu niṣfa kīlūmitrin."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l12-p4",
@@ -288,8 +288,7 @@ window.LESSON = {
        "ar": "كَمْ لَبِثْتَ؟",
        "tr": "kam labithta?"
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [
@@ -457,7 +456,7 @@ window.LESSON = {
        "tr": "lam arahu min baʿdu."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

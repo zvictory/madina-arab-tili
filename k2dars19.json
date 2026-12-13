@@ -96,7 +96,7 @@
               "tr": "āsifun, lan ashraba l-qahwata l-āna."
             }
           ],
-          "split": 3
+          "split": 2
         },
         {
           "id": "b2l19-p2",
@@ -123,8 +123,7 @@
               "ar": "لَنْ نَخْرُجَ قَبْلَ الْعَصْرِ.",
               "tr": "lan nakhruja qabla l-ʿaṣri."
             }
-          ],
-          "split": 3
+          ]
         }
       ],
       "refs": [
@@ -270,8 +269,7 @@
               "ar": "الطُّلَّابُ لَنْ يَتْرُكُوا الْفَصْلَ.",
               "tr": "aṭ-ṭullābu lan yatrukū l-faṣla."
             }
-          ],
-          "split": 2
+          ]
         },
         {
           "id": "b2l19-p4",
@@ -455,7 +453,7 @@
               "tr": "lan atruka ṣalāta l-fajri abadan."
             }
           ],
-          "split": 3
+          "split": 2
         },
         {
           "id": "b2l19-p6",
@@ -618,8 +616,7 @@
               "ar": "اعْتَمَرَ أَبِي فِي رَمَضَانَ.",
               "tr": "iʿtamara abī fī ramaḍāna."
             }
-          ],
-          "split": 3
+          ]
         },
         {
           "id": "b2l19-p8",

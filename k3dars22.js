@@ -95,7 +95,7 @@ window.LESSON = {
        "tr": "inṣarifū l-āna."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l22-p2",
@@ -123,7 +123,7 @@ window.LESSON = {
        "tr": "samiʿtu ṣawta nkisāri z-zujāji."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

@@ -241,8 +241,7 @@ window.LESSON = {
        "ar": "مُحَمَّدٌ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ نَبِيُّنَا.",
        "tr": "muḥammadun ṣallā llāhu ʿalayhi wa-sallama nabiyyunā."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "l14-p4",
@@ -398,7 +397,7 @@ window.LESSON = {
        "tr": "hādhā wilyamu, wa-dhālika khānun."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "l14-p6",
@@ -420,8 +419,7 @@ window.LESSON = {
        "ar": "بَيْتُهُ الْجَدِيدُ.",
        "tr": "baytuhu l-jadīdu."
       }
-     ],
-     "split": 2
+     ]
     },
     {
      "id": "l14-p7",
@@ -449,7 +447,7 @@ window.LESSON = {
        "tr": "fī ayyi faṣlin jalasta?"
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "quiz": [

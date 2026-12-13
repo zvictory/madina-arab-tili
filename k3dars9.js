@@ -122,8 +122,7 @@ window.LESSON = {
        "ar": "سَلَّمْتُ عَلَى مُدَرِّسِي الْحَدِيثِ.",
        "tr": "sallamtu ʿalā mudarrisī l-ḥadīthi."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [
@@ -269,7 +268,7 @@ window.LESSON = {
        "tr": "iftaḥ taynika n-nāfidhatayni."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l9-p4",
@@ -297,7 +296,7 @@ window.LESSON = {
        "tr": "aʿrifu kilā r-rajulayni."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l9-p5",

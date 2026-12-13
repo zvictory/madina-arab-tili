@@ -87,8 +87,7 @@ window.LESSON = {
        "ar": "عَبَدَ، عَابِدٌ.",
        "tr": "ʿabada, ʿābidun."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b3l4-p2",
@@ -256,7 +255,7 @@ window.LESSON = {
        "tr": "sarra, masrūrun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l4-p4",
@@ -417,7 +416,7 @@ window.LESSON = {
        "tr": "laysa l-baytu jadīdan."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l4-p6",

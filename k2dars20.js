@@ -421,7 +421,7 @@ window.LESSON = {
        "tr": "ishtaraytu kitābayni: aḥaduhumā fī t-tafsīri wa-l-ākharu fī s-sīrati."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "b2l20-p6",

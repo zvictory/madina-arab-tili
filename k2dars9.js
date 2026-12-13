@@ -96,7 +96,7 @@ window.LESSON = {
        "tr": "inna ṭ-ṭālibāti fī l-ḥāfilāti."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l9-p2",
@@ -291,7 +291,7 @@ window.LESSON = {
        "tr": "yā binta bilālin, ayna ummuki?"
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -448,7 +448,7 @@ window.LESSON = {
        "tr": "ʿamma saʾalaka l-mudarrisu?"
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l9-p7",

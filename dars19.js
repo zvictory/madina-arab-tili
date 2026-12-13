@@ -550,7 +550,7 @@ window.LESSON = {
        "tr": "fī jaybihi khamsatu qurūshin."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

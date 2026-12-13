@@ -85,7 +85,7 @@
               "tr": "fī l-faṣli thalātha ʿashrata ṭālibatan."
             }
           ],
-          "split": 3
+          "split": 2
         }
       ],
       "refs": [
@@ -194,8 +194,7 @@
               "tr": "fī l-madrasati miʾatu ṭālibin.",
               "say": "فِي الْمَدْرَسَةِ مِئَةُ طَالِبٍ."
             }
-          ],
-          "split": 3
+          ]
         },
         {
           "id": "b2l24-p4",
@@ -224,7 +223,7 @@
               "say": "فِي الْمَدْرَسَةِ ثَلَاثُ مِئَةِ طَالِبٍ."
             }
           ],
-          "split": 3
+          "split": 2
         }
       ],
       "refs": [

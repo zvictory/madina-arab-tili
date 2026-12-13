@@ -88,8 +88,7 @@ window.LESSON = {
        "ar": "أُحِبُّ اللَّحْمَ مَشْوِيًّا، وَالسَّمَكَ مَقْلِيًّا، وَالْبَيْضَ مَسْلُوقًا.",
        "tr": "uḥibbu l-laḥma mashwiyyan, wa-s-samaka maqliyyan, wa-l-bayḍa maslūqan."
       }
-     ],
-     "split": 2
+     ]
     },
     {
      "id": "b3l31-p2",
@@ -117,7 +116,7 @@ window.LESSON = {
        "tr": "dakhala l-mudarrisu l-faṣla ḥāmilan kutuban kathīratan."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -455,8 +454,7 @@ window.LESSON = {
        "ar": "دَخَلْتُ مَكَّةَ وَالشَّمْسُ تَغْرُبُ.",
        "tr": "dakhaltu makkata wa-sh-shamsu taghrubu."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

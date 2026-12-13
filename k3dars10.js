@@ -91,8 +91,7 @@ window.LESSON = {
        "ar": "إِنَّ اللّٰهَ غَفُورٌ رَحِيمٌ.",
        "tr": "inna llāha ghafūrun raḥīmun."
       }
-     ],
-     "split": 2
+     ]
     },
     {
      "id": "b3l10-p2",
@@ -300,7 +299,7 @@ window.LESSON = {
        "tr": "jaʿala ṭ-ṭiflu yabkī fajʾatan."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

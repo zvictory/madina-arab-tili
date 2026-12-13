@@ -110,7 +110,7 @@ window.LESSON = {
        "tr": "lā taʾkul wa-anta shabʿānu."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

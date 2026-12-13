@@ -94,7 +94,7 @@ window.LESSON = {
        "tr": "hādhihi asmāʾun ʿarabiyyatun."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l34-p2",
@@ -122,7 +122,7 @@ window.LESSON = {
        "tr": "ishtaraytu ṭamāṭima wa-baṭāṭisa."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -648,7 +648,7 @@ window.LESSON = {
        "tr": "huwa min aḥsani ṭ-ṭullābi."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l34-p10",

@@ -289,7 +289,7 @@ window.LESSON = {
        "tr": "wajadtu qalamahu fī baytihi."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l7-p5",
@@ -522,7 +522,7 @@ window.LESSON = {
        "tr": "al-masjidu dhū l-manārati l-wāḥidati qadīmun."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -671,8 +671,7 @@ window.LESSON = {
        "ar": "أَسَأَلْتُمُ ابْنَهُ؟",
        "tr": "a-saʾaltumu bnahu?"
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b2l7-p10",

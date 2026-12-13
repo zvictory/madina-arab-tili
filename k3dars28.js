@@ -87,8 +87,7 @@ window.LESSON = {
        "ar": "اُكْتُبْ كِتَابَةً وَاضِحَةً.",
        "tr": "uktub kitābatan wāḍiḥatan."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b3l28-p2",
@@ -250,7 +249,7 @@ window.LESSON = {
        "tr": "ayya nawmin tanāmu?"
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l28-p4",

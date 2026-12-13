@@ -120,8 +120,7 @@ window.LESSON = {
        "ar": "قُتِلُوا فِي الْحَرْبِ.",
        "tr": "qutilū fī l-ḥarbi."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [
@@ -256,7 +255,7 @@ window.LESSON = {
        "tr": "lā yuldaghu l-muʾminu min juḥrin wāḥidin marratayni."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "b3l3-p4",
@@ -488,8 +487,7 @@ window.LESSON = {
        "ar": "غَابَتْ زَيْنَبُ وَطَالِبَاتٌ أُخَرُ.",
        "tr": "ghābat zaynabu wa-ṭālibātun ukharu."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

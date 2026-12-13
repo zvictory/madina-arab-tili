@@ -98,7 +98,7 @@ window.LESSON = {
        "tr": "unẓur ilā hādhihi ṣ-ṣūrati."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l14-p2",
@@ -297,7 +297,7 @@ window.LESSON = {
        "tr": "ijlisī hunā yā fāṭimatu."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

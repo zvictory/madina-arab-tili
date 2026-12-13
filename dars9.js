@@ -95,7 +95,7 @@ window.LESSON = {
        "tr": "bintun ṣaghīratun"
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "l9-p2",
@@ -603,7 +603,7 @@ window.LESSON = {
        "tr": "aṭ-ṭālibu lladhī min indūnīsiyā fī l-maktabati."
       }
      ],
-     "split": 2
+     "split": 1
     },
     {
      "id": "l9-p8",

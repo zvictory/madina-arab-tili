@@ -499,7 +499,7 @@ window.LESSON = {
        "tr": "wa-llāhi la-aẓunnuhu ṣādiqan."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l33-p9",

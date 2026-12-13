@@ -233,7 +233,7 @@ window.LESSON = {
        "tr": "hallā tajtahidu?"
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -368,7 +368,7 @@ window.LESSON = {
        "tr": "adrusu raghbatan fī l-ʿilmi, lā rahbatan mina l-imtiḥāni."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

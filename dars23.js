@@ -85,7 +85,7 @@ window.LESSON = {
        "tr": "dhahabtu ilā bayti zaynaba."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "l23-p2",

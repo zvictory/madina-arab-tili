@@ -409,7 +409,7 @@ window.LESSON = {
        "tr": "qāla: innaka aḥsanu ṭālibin fī l-faṣli."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -563,7 +563,7 @@ window.LESSON = {
        "tr": "aṭ-ṭullābu kusālā."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l6-p7",
@@ -590,8 +590,7 @@ window.LESSON = {
        "ar": "خُذْ هٰذَا يَا بُنَيَّ. لِمَهْ؟",
        "tr": "khudh hādhā yā bunayya. limah?"
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b2l6-p8",

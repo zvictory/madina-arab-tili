@@ -122,8 +122,7 @@ window.LESSON = {
        "ar": "حَرَثَ الْفَلَّاحُ الْأَرْضَ بِالْمِحْرَاثِ.",
        "tr": "ḥaratha l-fallāḥu l-arḍa bi-l-miḥrāthi."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [
@@ -453,8 +452,7 @@ window.LESSON = {
        "ar": "لَعِقَ، مِلْعَقَةٌ.",
        "tr": "laʿiqa, milʿaqatun."
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b3l7-p6",
@@ -482,7 +480,7 @@ window.LESSON = {
        "tr": "ṭabakhat ummī l-bayḍa fī l-miqlāti."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [

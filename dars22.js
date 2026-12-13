@@ -85,7 +85,7 @@ window.LESSON = {
        "tr": "yā ustādhu, ayna l-finjānu?"
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "l22-p2",
@@ -113,7 +113,7 @@ window.LESSON = {
        "tr": "landanu madīnatun kabīratun."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "quiz": [
@@ -248,8 +248,7 @@ window.LESSON = {
        "ar": "مَا لَوْنُ هٰذَا الْقَلَمِ؟ لَوْنُهُ أَصْفَرُ.",
        "tr": "mā lawnu hādhā l-qalami? lawnuhu aṣfaru."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "quiz": [
@@ -352,7 +351,7 @@ window.LESSON = {
        "tr": "hādhihi masājidu wa-tilka fanādiqu."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "l22-p5",
@@ -380,7 +379,7 @@ window.LESSON = {
        "tr": "hum wuzarāʾu."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "quiz": [

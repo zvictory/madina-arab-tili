@@ -121,7 +121,7 @@ window.LESSON = {
        "tr": "al-qalamu ṣaghīrun."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -435,8 +435,7 @@ window.LESSON = {
        "ar": "الْكِتَابُ جَدِيدٌ وَالْقَلَمُ قَدِيمٌ.",
        "tr": "al-kitābu jadīdun wa-l-qalamu qadīmun."
       }
-     ],
-     "split": 2
+     ]
     }
    ],
    "refs": [
@@ -585,8 +584,7 @@ window.LESSON = {
        "ar": "الْمُدَرِّسُ جَالِسٌ وَالطَّالِبُ وَاقِفٌ.",
        "tr": "al-mudarrisu jālisun wa-ṭ-ṭālibu wāqifun."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

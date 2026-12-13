@@ -260,7 +260,7 @@ window.LESSON = {
        "tr": "man yajtahid yanjaḥ."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l15-p4",
@@ -427,8 +427,7 @@ window.LESSON = {
        "ar": "كَمْ مِنْ كِتَابٍ عِنْدَكَ!",
        "tr": "kam min kitābin ʿindaka!"
       }
-     ],
-     "split": 3
+     ]
     },
     {
      "id": "b3l15-p6",

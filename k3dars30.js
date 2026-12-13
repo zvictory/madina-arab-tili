@@ -123,7 +123,7 @@ window.LESSON = {
        "tr": "urīdu milʾa kaffin sukkaran."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -271,7 +271,7 @@ window.LESSON = {
        "tr": "hādhihi l-lawḥatu ajmalu lawnan min tilka."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l30-p4",
@@ -438,7 +438,7 @@ window.LESSON = {
        "tr": "afqir bihi!"
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l30-p6",

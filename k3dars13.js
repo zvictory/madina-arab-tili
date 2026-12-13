@@ -97,7 +97,7 @@ window.LESSON = {
        "tr": "li-yaktubū asmāʾahum."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b3l13-p2",

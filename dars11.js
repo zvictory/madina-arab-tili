@@ -290,7 +290,7 @@ window.LESSON = {
        "tr": "mādhā tuḥibbu?"
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "l11-p5",

@@ -397,8 +397,7 @@ window.LESSON = {
        "ar": "ذَهَبَ الْمُدِيرُ إِلَى السُّوقِ.",
        "tr": "dhahaba l-mudīru ilā s-sūqi."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

@@ -97,7 +97,7 @@ window.LESSON = {
        "tr": "turīdu zaynabu an taṭbukha l-laḥma."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l17-p2",
@@ -463,7 +463,7 @@ window.LESSON = {
        "tr": "tadrusu maryamu l-faransiyyata."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l17-p7",
@@ -490,8 +490,7 @@ window.LESSON = {
        "ar": "نَذْهَبُ إِلَى مِصْرَ فِي الْخَرِيفِ.",
        "tr": "nadhhabu ilā miṣra fī l-kharīfi."
       }
-     ],
-     "split": 3
+     ]
     }
    ],
    "refs": [

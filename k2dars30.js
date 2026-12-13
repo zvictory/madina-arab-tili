@@ -226,7 +226,7 @@ window.LESSON = {
        "tr": "nadhhabu ilā maktabi l-khuṭūṭi l-jawwiyyati."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l30-p4",
@@ -254,7 +254,7 @@ window.LESSON = {
        "tr": "lā talʿabā hunā."
       }
      ],
-     "split": 3
+     "split": 2
     }
    ],
    "refs": [
@@ -382,7 +382,7 @@ window.LESSON = {
        "tr": "raʾaytuhumā fī l-masjidi."
       }
      ],
-     "split": 3
+     "split": 2
     },
     {
      "id": "b2l30-p6",
