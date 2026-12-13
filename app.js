@@ -154,7 +154,7 @@ const exampleBtn = (e) => `
   <button class="ex" data-src="ar-${e.id}" aria-label="${esc(e.uz || e.tr)} — tinglaş">
     <span class="play soft" aria-hidden="true">▶</span>
     <span class="text"><span class="ar" lang="ar">${esc(e.ar)}</span>
-      <span class="meta"><span class="tr">${esc(e.tr)}</span>${e.uz ? `<span>${esc(e.uz)}${e.cognate ? ' <span class="chip">tanış söz</span>' : ""}</span>` : ""}</span></span>
+      <span class="meta"><span class="tr">${esc(e.tr)}</span>${e.uz ? `<span>${esc(e.uz)}${e.cognate ? ' <span class="chip">taniş söz</span>' : ""}</span>` : ""}</span></span>
   </button>`;
 function newItems(p) {
   if (p.letters) return `${p.letters.length} ta yangi harf`;
@@ -241,7 +241,7 @@ const views = {
         <span class="pic">${s.i === 0 ? `<span class="tip" role="note">${HINT}</span>` : ""}<img src="img/${s.w.id}.svg" alt="" onerror="noPic(this)"><span class="play big soft" aria-hidden="true">▶</span></span>
         <span class="ar" lang="ar">${esc(s.w.ar)}</span>
         <span class="tr">${esc(s.w.tr)}</span>
-        <span class="uz">${esc(s.w.uz)}</span>
+        <span class="uz">${esc(s.w.uz)}</span>${s.w.cognate ? '<span class="chip">taniş söz</span>' : ""}
       </button>
     </div>`,
   letter: (s) => `
