@@ -1,0 +1,14 @@
+[
+ {
+  "clip": "ar-qalam.mp3",
+  "error": "https://api.kie.ai/gemini-4-argon-openai/v1/chat/completions: 401 The API key is not authorized to use this model."
+ },
+ {
+  "clip": "ar-p3-1.mp3",
+  "error": "https://api.kie.ai/gemini-4-argon-openai/v1/chat/completions: 401 The API key is not authorized to use this model."
+ },
+ {
+  "clip": "uz-p1.mp3",
+  "error": "https://api.kie.ai/gemini-4-argon-openai/v1/chat/completions: 401 The API key is not authorized to use this model."
+ }
+]

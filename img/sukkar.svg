@@ -1,0 +1,8 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Sugar cubes, drawn for this course in the Fluent flat style (no Fluent emoji exists for sugar). -->
+<ellipse cx="16" cy="27" rx="13" ry="2.5" fill="#D3D3D3"/>
+<path d="M4 15l7-3 7 3v10l-7 3-7-3z" fill="#F4F4F4"/><path d="M4 15l7 3v10l-7-3z" fill="#E1E1E1"/><path d="M4 15l7-3 7 3-7 3z" fill="#FFFFFF"/>
+<path d="M15 11l7-3 7 3v10l-7 3-7-3z" fill="#F4F4F4"/><path d="M22 14v10l7-3V11z" fill="#E1E1E1"/><path d="M15 11l7-3 7 3-7 3z" fill="#FFFFFF"/>
+<path d="M4 15l7-3 7 3v10l-7 3-7-3zM15 11l7-3 7 3v10l-7 3-7-3z" stroke="#BEBEBE" stroke-width=".8" stroke-linejoin="round"/>
+<circle cx="8" cy="21" r=".6" fill="#CFCFCF"/><circle cx="25" cy="17" r=".6" fill="#CFCFCF"/><circle cx="13.5" cy="23" r=".5" fill="#CFCFCF"/>
+</svg>

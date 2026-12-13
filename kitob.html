@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arab tili · 1–3-kitoblar · mundarija (prototip)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f4ef; --card: #ffffff; --ink: #1f2421; --muted: #6b716c; --line: #e4e0d6; --soft: #efece4;
+    --accent: #1f6f5c; --accent-ink: #ffffff; --accent-soft: #e3f0ec; --gold: #b8892b; --gold-soft: #f6ecd6;
+    --book: #1f6f5c; color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121614; --card: #1b201d; --ink: #e9ece9; --muted: #9aa29c; --line: #2c332f; --soft: #222825;
+      --accent: #5cc2a4; --accent-ink: #0d1f19; --accent-soft: #1d3a31; --gold: #e8c77a; --gold-soft: #3a2f17; }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-padding-top: 132px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+  .ar { font-family: "Noto Naskh Arabic", "Amiri", "Geeza Pro", serif; direction: rtl; unicode-bidi: isolate; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top) + 14px) 0 10px; }
+  .mark { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; background: #0d3a30; color: #e8c77a; font-size: 22px; line-height: 1; padding-bottom: 4px; }
+  .brand .t { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+  .brand b { font-size: 17px; }
+  .brand small { color: var(--muted); font-size: 13px; }
+  .stats { margin-left: auto; display: flex; gap: 6px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .pill i { font-style: normal; }
+
+  /* Continue card */
+  .hero { position: relative; overflow: hidden; border-radius: 22px; padding: 18px; color: #f6efe0; margin-top: 6px;
+    background: radial-gradient(120% 140% at 100% 0%, #2a8a72 0%, #1f6f5c 38%, #0d3a30 100%); }
+  .hero::after { content: ""; position: absolute; inset: 0; opacity: .14; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23e8c77a' stroke-width='1.2'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E"); }
+  .hero > * { position: relative; z-index: 1; }
+  .hero .k { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #e8c77a; }
+  .hero h1 { margin: 6px 0 2px; font-size: 22px; line-height: 1.25; }
+  .hero p { margin: 0; font-size: 14px; color: rgb(246 239 224 / .8); }
+  .hero .row { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .bar { flex: 1; height: 6px; border-radius: 999px; background: rgb(255 255 255 / .18); overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: inherit; background: #e8c77a; }
+  .go { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 14px; background: #e8c77a; color: #0d3a30; font-weight: 700; text-decoration: none; }
+  .go:hover { filter: brightness(1.05); }
+  .overall { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 13px; color: rgb(246 239 224 / .75); }
+
+  /* Tabs and search stay on screen while the list scrolls. */
+  .tools { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 10px; margin-top: 4px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--soft); }
+  .tab { border: 0; background: transparent; border-radius: 10px; padding: 8px 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+  .tab b { font-size: 14px; }
+  .tab small { font-size: 11px; color: var(--muted); }
+  .tab[aria-selected="true"] { background: var(--card); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
+  .tab[aria-selected="true"] b { color: var(--accent); }
+  .search { position: relative; margin-top: 10px; }
+  .search input { width: 100%; height: 44px; padding: 0 40px 0 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 15px; }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search svg { position: absolute; left: 13px; top: 13px; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .search .clear { position: absolute; right: 6px; top: 6px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; color: var(--muted); font-size: 18px; }
+
+  /* Book header */
+  .bookhead { display: flex; gap: 14px; align-items: center; margin: 8px 0 12px; }
+  .bookhead .cv { width: 54px; flex: none; }
+  .bookhead .cv svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 12px rgb(0 0 0 / .25)); }
+  .bookhead h2 { margin: 0; font-size: 19px; }
+  .bookhead p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .bookhead .meter { margin-top: 8px; height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; max-width: 260px; }
+  .bookhead .meter span { display: block; height: 100%; background: var(--book); border-radius: inherit; }
+  .group { margin: 18px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  /* Lesson rows */
+  .list { display: grid; gap: 8px; }
+  .lesson { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .lesson:hover { border-color: var(--book); }
+  .lesson:active { transform: scale(.99); }
+  .lesson.current { border-color: var(--book); box-shadow: 0 0 0 1px var(--book); }
+  .ring { position: relative; width: 46px; height: 46px; display: grid; place-items: center; }
+  .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+  .ring .n { font-weight: 700; font-size: 14px; color: var(--book); }
+  .lesson.done .ring .n { color: var(--accent-ink); }
+  .lesson.done .ring { background: var(--book); border-radius: 50%; }
+  .text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .name { font-weight: 600; line-height: 1.3; }
+  .topic { color: var(--muted); font-size: 14px; line-height: 1.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topic .ar { font-size: 17px; color: var(--ink); }
+  .chip { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 6px; font-size: 11px; font-weight: 600; vertical-align: 2px; background: var(--gold-soft); color: var(--gold); }
+  .state { font-size: 12px; color: var(--muted); text-align: right; white-space: nowrap; }
+  .state b { display: block; font-size: 18px; line-height: 1; color: var(--muted); font-weight: 400; }
+  .lesson.done .state { color: var(--book); font-weight: 600; }
+  mark { background: var(--gold-soft); color: inherit; border-radius: 3px; }
+  .empty { text-align: center; color: var(--muted); padding: 32px 0; }
+  .credits { margin-top: 28px; font-size: 12px; color: var(--muted); }
+  .credits summary { cursor: pointer; }
+
+  .aside { display: none; }
+  @media (min-width: 980px) {
+    .page { display: grid; grid-template-columns: 330px 1fr; column-gap: 40px; padding-top: 16px; }
+    .brand { grid-column: 1 / -1; }
+    .aside { display: block; position: sticky; top: 16px; align-self: start; }
+    /* The cover shrinks on short windows so the continue card under it stays in view. */
+    .aside .big { max-width: min(100%, calc((100vh - 330px) * .714)); margin: 0 auto; }
+    .aside .big svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 36px rgb(0 0 0 / .3)); }
+    .aside .hero { margin-top: 20px; }
+    .main .hero { display: none; }
+    .tools { padding-top: 0; }
+    .bookhead .cv { display: none; }
+    .list { grid-template-columns: 1fr 1fr; }
+    html { scroll-padding-top: 120px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="brand">
+    <span class="mark ar" aria-hidden="true">ع</span>
+    <span class="t"><b>Arab tili</b><small>Madina metodi · özbekça</small></span>
+    <span class="stats" id="stats"></span>
+  </header>
+  <aside class="aside" aria-label="Kitob va davom etiş"><div class="big" id="bigcover"></div><div id="hero2"></div></aside>
+  <main class="main">
+    <div id="hero"></div>
+    <div class="tools">
+      <div class="tabs" role="tablist" aria-label="Kitoblar" id="tabs"></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Dars, mavzu yoki söz qidiriş" aria-label="Darslarni qidiriş" autocomplete="off">
+        <button class="clear" id="clear" type="button" aria-label="Tozalaş" hidden>×</button>
+      </label>
+    </div>
+    <div id="list" role="tabpanel"></div>
+    <details class="credits"><summary>Manbalar</summary><p>Muqova: Claude. Darslar soni va tartibi Madina kitoblariga mos; dars nomlari va matnlar özimizniki. Mavzular kitoblarning nemisça kalitlari bilan soliştirildi (LQ Toronto, arçive.org).</p></details>
+  </main>
+</div>
+<script>
+const DATA = {"books": [{"key": "prep", "name": "Harflar", "color": "#1f6f5c", "lessons": [{"n": "0", "title": "Harflar va öqiş", "topic": "28 harf, harakatlar, tanvin, şadda", "href": "harflar.html", "id": "madina0-harflar", "parts": [["0-1", 5], ["0-2", 6], ["0-3", 5], ["0-4", 5], ["0-5", 6], ["0-6", 5], ["0-7", 6], ["0-8", 6], ["0-9", 4], ["0-10", 4], ["0-11", 4], ["0-12", 8]]}]}, {"key": "b1", "name": "1-kitob", "color": "#1f6f5c", "lessons": [{"n": "1", "title": "Bu nima?", "topic": "هٰذَا · مَا · مَنْ · أَ · نَعَمْ · لَا", "href": "index.html", "id": "madina1-1", "parts": [["1a", 6], ["1b", 6], ["1c", 8]]}, {"n": "2", "title": "Bu va u", "topic": "ذٰلِكَ · وَ", "href": "dars2.html", "id": "madina1-2", "parts": [["2a", 6], ["2b", 5], ["2c", 6]]}, {"n": "3", "title": "Alif-lom (aniqlik artikli)", "topic": "الـ · şamsiy va qamariy harflar", "href": "dars3.html", "id": "madina1-3", "parts": [["3a", 7], ["3b", 7], ["3c", 7], ["3d", 7]]}, {"n": "4", "title": "Qayerda?", "topic": "فِي · عَلَى · أَيْنَ · هُوَ · هِيَ", "href": "dars4.html", "id": "madina1-4", "parts": [["4a", 7], ["4b", 7], ["4c", 7]]}, {"n": "4A", "title": "Qayerdan va qayerga?", "topic": "مِنْ · إِلَى · أَنَا · أَنْتَ · ذَهَبَ · خَرَجَ", "href": "dars4a.html", "id": "madina1-4a", "parts": [["4Aa", 6], ["4Ab", 7], ["4Ac", 7]]}, {"n": "5", "title": "Imomning uyi", "topic": "idofa · تَحْتَ · يَا · اِسْمٌ · اِبْنٌ", "href": "dars5.html", "id": "madina1-5", "parts": [["5a", 7], ["5b", 7], ["5c", 7], ["5d", 7]]}, {"n": "6", "title": "Erkak va ayol jinsi", "topic": "هٰذِهِ · ة · لِـ · أَيْضًا · جِدًّا", "href": "dars6.html", "id": "madina1-6", "parts": [["6a", 7], ["6b", 7], ["6c", 7], ["6d", 7]]}, {"n": "7", "title": "U (ayol jinsi)", "topic": "تِلْكَ", "href": "dars7.html", "id": "madina1-7", "parts": [["7a", 6], ["7b", 7], ["7c", 7]]}, {"n": "8", "title": "Bu kitob, orqasida va oldida", "topic": "هٰذَا الْكِتَابُ · خَلْفَ · أَمَامَ · جَلَسَ", "href": "dars8.html", "id": "madina1-8", "parts": [["8a", 7], ["8b", 7], ["8c", 7]]}, {"n": "9", "title": "Sifat", "topic": "sifatning otga moslaşuvi", "href": "dars9.html", "id": "madina1-9", "parts": [["9a", 6], ["9b", 7], ["9c", 7], ["9d", 7]]}, {"n": "10", "title": "Mening kitobim", "topic": "ـي · ـكَ · ـهُ · ـهَا · مَعَ · عِنْدَ · ذَهَبْتَ", "href": "dars10.html", "id": "madina1-10", "parts": [["10a", 6], ["10b", 6], ["10c", 7], ["10d", 6]]}, {"n": "11", "title": "Takrorlaş — unda, yaxşi köraman", "topic": "فِيهِ · فِيهَا · أُحِبُّ", "href": "dars11.html", "id": "madina1-11", "parts": [["11a", 6], ["11b", 6], ["11c", 6]]}, {"n": "12", "title": "Ayolga murojaat", "topic": "أَنْتِ · ـكِ · الَّتِي", "href": "dars12.html", "id": "madina1-12", "parts": [["12a", 6], ["12b", 6], ["12c", 6]]}, {"n": "13", "title": "Köplik", "topic": "ـُونَ · ـَاتٌ · singan köplik · هٰؤُلَاءِ · هُمْ", "href": "dars13.html", "id": "madina1-13", "parts": [["13a", 6], ["13b", 7], ["13c", 7], ["13d", 7]]}, {"n": "14", "title": "Sizlar va biz", "topic": "نَحْنُ · أَنْتُمْ · ذَهَبْنَا · أَيُّ", "href": "dars14.html", "id": "madina1-14", "parts": [["14a", 6], ["14b", 7], ["14c", 6]]}, {"n": "15", "title": "Oldin va keyin", "topic": "أَنْتُنَّ · قَبْلَ · بَعْدَ · رَجَعَ", "href": "dars15.html", "id": "madina1-15", "parts": [["15a", 6], ["15b", 6], ["15c", 6]]}, {"n": "16", "title": "Narsalar köpligi", "topic": "birlikdagi ayol jinsi kabi · مَسَاجِدُ", "href": "dars16.html", "id": "madina1-16", "parts": [["16a", 6], ["16b", 6]]}, {"n": "17", "title": "Takrorlaş — köylaklar va eşaklar", "topic": "yangi qoida yöq, yangi sözlar", "href": "dars17.html", "id": "madina1-17", "parts": [["17a", 6], ["17b", 6]]}, {"n": "18", "title": "Ikkilik va «neçta?»", "topic": "ـَانِ · هٰذَانِ · هَاتَانِ · هُمَا · كَمْ", "href": "dars18.html", "id": "madina1-18", "parts": [["18a", 6], ["18b", 7], ["18c", 6]]}, {"n": "19", "title": "Sonlar — erkak jinsidagi otlar bilan", "topic": "وَاحِدٌ · اِثْنَانِ · ثَلَاثَةُ أَبْنَاءٍ", "href": "dars19.html", "id": "madina1-19", "parts": [["19a", 6], ["19b", 7], ["19c", 7], ["19d", 6]]}, {"n": "20", "title": "Sonlar — ayol jinsidagi otlar bilan", "topic": "ثَلَاثُ بَنَاتٍ", "href": "dars20.html", "id": "madina1-20", "parts": [["20a", 6], ["20b", 7], ["20c", 6]]}, {"n": "21", "title": "Sinov darsi", "topic": "yangi qoida yöq, bir neça yangi söz", "href": "dars21.html", "id": "madina1-21", "parts": [["21a", 7], ["21b", 7]]}, {"n": "22", "title": "Tanvin olmaydigan sözlar", "topic": "أَحْمَدُ · عُثْمَانُ · كَسْلَانُ · مَسَاجِدُ", "href": "dars22.html", "id": "madina1-22", "parts": [["22a", 6], ["22b", 7], ["22c", 7], ["22d", 6]]}, {"n": "23", "title": "Tanvinsiz sözlar predlogdan keyin", "topic": "kasra örniga fatha: مِنْ أَحْمَدَ", "href": "dars23.html", "id": "madina1-23", "parts": [["23a", 7], ["23b", 7]]}]}, {"key": "b2", "name": "2-kitob", "color": "#1d3557", "lessons": [{"n": "1", "title": "Albatta, yoki, yuz va ming", "topic": "إِنَّ · أَمْ · مِائَةٌ · أَلْفٌ", "href": "k2dars1.html", "id": "madina2-1", "parts": [["1a", 7], ["1b", 7], ["1c", 7], ["1d", 7]]}, {"n": "2", "title": "Emas", "topic": "لَيْسَ · ibn bilan ismlar", "href": "k2dars2.html", "id": "madina2-2", "parts": [["2a", 7], ["2b", 7], ["2c", 7]]}, {"n": "3", "title": "Kattaroq, eng katta; 11–20", "topic": "أَفْعَلُ · لٰكِنَّ · tartib sonlar", "href": "k2dars3.html", "id": "madina2-3", "parts": [["3a", 7], ["3b", 7], ["3c", 7], ["3d", 7]]}, {"n": "4", "title": "Ötgan zamon feʼli", "topic": "moziy · مَا bilan inkor · لِأَنَّ", "href": "k2dars4.html", "id": "madina2-4", "parts": [["4a", 7], ["4b", 7], ["4c", 7]]}, {"n": "5", "title": "Foʼil (iş bajaruvçi) va töldiruvçi", "topic": "föil · mafʼul bih · feʼl ildizi", "href": "k2dars5.html", "id": "madina2-5", "parts": [["5a", 7], ["5b", 7], ["5c", 7]]}, {"n": "6", "title": "Siz ketdingiz (ayolga); qaysi?", "topic": "ذَهَبْتِ · أَظُنُّ · لِمَ", "href": "k2dars6.html", "id": "madina2-6", "parts": [["6a", 7], ["6b", 7], ["6c", 7], ["6d", 7]]}, {"n": "7", "title": "Uni kördingizmi?", "topic": "ذَهَبْتُمْ · ذَهَبْتُنَّ · ذَهَبْنَا · كَانَ", "href": "k2dars7.html", "id": "madina2-7", "parts": [["7a", 7], ["7b", 7], ["7c", 7], ["7d", 7]]}, {"n": "8", "title": "Takrorlaş — ötgan zamon", "topic": "barça olmoşlar bilan", "href": "k2dars8.html", "id": "madina2-8", "parts": [["8a", 6], ["8b", 6]]}, {"n": "9", "title": "Naqadar gözal!", "topic": "ـَاتِ · مَا أَجْمَلَ! · كَمْ", "href": "k2dars9.html", "id": "madina2-9", "parts": [["9a", 6], ["9b", 7], ["9c", 7]]}, {"n": "10", "title": "Yozdi — yozadi", "topic": "muzoriʼ · sonlar 21–30 · بَيْنَ", "href": "k2dars10.html", "id": "madina2-10", "parts": [["10a", 7], ["10b", 7], ["10c", 7]]}, {"n": "11", "title": "Men boraman, ular borişadi", "topic": "يَذْهَبُونَ · سَـ · سَوْفَ · masdar", "href": "k2dars11.html", "id": "madina2-11", "parts": [["11a", 7], ["11b", 7], ["11c", 7]]}, {"n": "12", "title": "Qayerga ketyapsan, Omina?", "topic": "تَذْهَبِينَ · muzoriʼ şakllari", "href": "k2dars12.html", "id": "madina2-12", "parts": [["12a", 7], ["12b", 7], ["12c", 7]]}, {"n": "13", "title": "Hozirgi zamon — takrorlaş", "topic": "barça olmoşlar bilan", "href": "k2dars13.html", "id": "madina2-13", "parts": [["13a", 7], ["13b", 6]]}, {"n": "14", "title": "Buyruq — yoz! ötir!", "topic": "اُكْتُبْ · noaniq mubtado", "href": "k2dars14.html", "id": "madina2-14", "parts": [["14a", 7], ["14b", 7], ["14c", 7]]}, {"n": "15", "title": "Taqiq — borma!", "topic": "لَا تَذْهَبْ · كَادَ · إِنَّمَا", "href": "k2dars15.html", "id": "madina2-15", "parts": [["15a", 7], ["15b", 7], ["15c", 7]]}, {"n": "16", "title": "«Xohlayman» va ranglar", "topic": "أَرَادَ · يُرِيدُ · ranglar · آخَرُ", "href": "k2dars16.html", "id": "madina2-16", "parts": [["16a", 7], ["16b", 7], ["16c", 7], ["16d", 7]]}, {"n": "17", "title": "Borişni xohlayman", "topic": "أَنْ · لِـ · مُنْذُ", "href": "k2dars17.html", "id": "madina2-17", "parts": [["17a", 7], ["17b", 7], ["17c", 7]]}, {"n": "18", "title": "Ketişni xohlaydilar", "topic": "أَنْ يَذْهَبَ · كَـ · تَعَالَ", "href": "k2dars18.html", "id": "madina2-18", "parts": [["18a", 7], ["18b", 7], ["18c", 7]]}, {"n": "19", "title": "Kelasi zamonda inkor", "topic": "لَنْ · أَبَدًا", "href": "k2dars19.html", "id": "madina2-19", "parts": [["19a", 7], ["19b", 7], ["19c", 7], ["19d", 6]]}, {"n": "20", "title": "Ikkilikning kelişiklari", "topic": "ـَيْنِ · أَحَدُهُمَا… وَالْآخَرُ", "href": "k2dars20.html", "id": "madina2-20", "parts": [["20a", 7], ["20b", 7], ["20c", 7]]}, {"n": "21", "title": "Ötgan zamonda inkor va «hali ...magan»", "topic": "لَمْ · لَمَّا · söz turkumlari", "href": "k2dars21.html", "id": "madina2-21", "parts": [["21a", 7], ["21b", 6], ["21c", 6], ["21d", 6]]}, {"n": "22", "title": "Takrorlaş — feʼl oxiri", "topic": "rafʼ · nasb · jazm", "href": "k2dars22.html", "id": "madina2-22", "parts": [["22a", 7], ["22b", 7]]}, {"n": "23", "title": "Erkaklar köpligi va önliklar", "topic": "ـُونَ · ـِينَ · önliklar", "href": "k2dars23.html", "id": "madina2-23", "parts": [["23a", 7], ["23b", 6], ["23c", 7]]}, {"n": "24", "title": "Sonlar qoidalari", "topic": "son va sanaluvçi", "href": "k2dars24.html", "id": "madina2-24", "parts": [["24a", 6], ["24b", 6], ["24c", 7]]}, {"n": "25", "title": "«Edi» va «hali ham»", "topic": "كَانَ · مَا زَالَ", "href": "k2dars25.html", "id": "madina2-25", "parts": [["25a", 7], ["25b", 7], ["25c", 7]]}, {"n": "26", "title": "«V» bilan boşlanadigan feʼllar", "topic": "فَاءٌ · عَيْنٌ · لَامٌ · kiçraytiriş", "href": "k2dars26.html", "id": "madina2-26", "parts": [["26a", 7], ["26b", 7], ["26c", 7]]}, {"n": "27", "title": "Örta harfi zaif feʼllar", "topic": "قَالَ · كَادَ", "href": "k2dars27.html", "id": "madina2-27", "parts": [["27a", 7], ["27b", 7], ["27c", 7], ["27d", 7]]}, {"n": "28", "title": "Oxirgi harfi zaif feʼllar", "topic": "دَعَا · مَشَى · رَأَى", "href": "k2dars28.html", "id": "madina2-28", "parts": [["28a", 7], ["28b", 7], ["28c", 5], ["28d", 7]]}, {"n": "29", "title": "Ikki harfi bir xil feʼllar", "topic": "مَدَّ · قَطُّ", "href": "k2dars29.html", "id": "madina2-29", "parts": [["29a", 7], ["29b", 6], ["29c", 7]]}, {"n": "30", "title": "Ikki kişi haqida feʼl", "topic": "ذَهَبَا · يَذْهَبَانِ", "href": "k2dars30.html", "id": "madina2-30", "parts": [["30a", 7], ["30b", 7], ["30c", 7]]}, {"n": "31", "title": "Sifat otga ergaşadi", "topic": "tört jihatdan moslaşuv", "href": "k2dars31.html", "id": "madina2-31", "parts": [["31a", 7], ["31b", 7]]}]}, {"key": "b3", "name": "3-kitob", "color": "#6b2737", "lessons": [{"n": "1", "title": "Otlar va feʼllarning oxirlari", "topic": "rafʼ · nasb · jar · jazm", "href": "k3dars1.html", "id": "madina3-1", "parts": [["1a", 7], ["1b", 7], ["1c", 7], ["1d", 7]]}, {"n": "2", "title": "«Va» sözining maʼnolari", "topic": "وَ · ortiqça مِنْ · لَدَى", "href": "k3dars2.html", "id": "madina3-2", "parts": [["2a", 7], ["2b", 7], ["2c", 7]]}, {"n": "3", "title": "Kim qilgani aytilmagan gap", "topic": "قُتِلَ", "href": "k3dars3.html", "id": "madina3-3", "parts": [["3a", 7], ["3b", 7], ["3c", 7]]}, {"n": "4", "title": "Ism foʼil va ism mafʼul (yozuvçi va yozilgan)", "topic": "كَاتِبٌ · مَكْتُوبٌ", "href": "k3dars4.html", "id": "madina3-4", "parts": [["4a", 7], ["4b", 7], ["4c", 7]]}, {"n": "5", "title": "Zaif harfli feʼllardan yasalgan otlar", "topic": "قِيلَ · بِيعَ", "href": "k3dars5.html", "id": "madina3-5", "parts": [["5a", 7], ["5b", 7], ["5c", 7]]}, {"n": "6", "title": "Joy va vaqt otlari", "topic": "مَفْعَلٌ · مَفْعِلٌ", "href": "k3dars6.html", "id": "madina3-6", "parts": [["6a", 7], ["6b", 7]]}, {"n": "7", "title": "Asbob nomlari", "topic": "مِفْتَاحٌ", "href": "k3dars7.html", "id": "madina3-7", "parts": [["7a", 7], ["7b", 7], ["7c", 7]]}, {"n": "8", "title": "Aniq va noaniq ot", "topic": "maʼrifa · nakira", "href": "k3dars8.html", "id": "madina3-8", "parts": [["8a", 7], ["8b", 7]]}, {"n": "9", "title": "Ikkilik, «ikkalasi ham», «mana u»", "topic": "كِلَا · كِلْتَا", "href": "k3dars9.html", "id": "madina3-9", "parts": [["9a", 7], ["9b", 7], ["9c", 7]]}, {"n": "10", "title": "Gap turlari", "topic": "ismiy va feʼliy gap", "href": "k3dars10.html", "id": "madina3-10", "parts": [["10a", 7], ["10b", 7]]}, {"n": "11", "title": "Mubtado va xabar (ega va kesim)", "topic": "ismiy gap tafsilotlari", "href": "k3dars11.html", "id": "madina3-11", "parts": [["11a", 7], ["11b", 7], ["11c", 6]]}, {"n": "12", "title": "Payt holi va örin holi", "topic": "payt va örin", "href": "k3dars12.html", "id": "madina3-12", "parts": [["12a", 7], ["12b", 7], ["12c", 7]]}, {"n": "13", "title": "«Yozsin», «çiqmasin»", "topic": "لِـ · jazm", "href": "k3dars13.html", "id": "madina3-13", "parts": [["13a", 7], ["13b", 7], ["13c", 7]]}, {"n": "14", "title": "«Agar … bölsa» — şart gapi", "topic": "إِذَا", "href": "k3dars14.html", "id": "madina3-14", "parts": [["14a", 7], ["14b", 7], ["14c", 7]]}, {"n": "15", "title": "«Borsangiz, boraman»", "topic": "إِنْ · مَنْ · مَتَى · مَهْمَا", "href": "k3dars15.html", "id": "madina3-15", "parts": [["15a", 7], ["15b", 7], ["15c", 7], ["15d", 6]]}, {"n": "16", "title": "Ikkinçi bob — ikkilangan harf", "topic": "olti guruh · mazid feʼllar", "href": "k3dars16.html", "id": "madina3-16", "parts": [["16a", 7], ["16b", 7], ["16c", 7]]}, {"n": "17", "title": "Törtinçi bob — oldiga hamza", "topic": "أَفْعَلَ", "href": "k3dars17.html", "id": "madina3-17", "parts": [["17a", 7], ["17b", 7], ["17c", 6], ["17d", 6]]}, {"n": "18", "title": "Ötimli va ötimsiz feʼllar", "topic": "فَعَّلَ · أَفْعَلَ · qasam", "href": "k3dars18.html", "id": "madina3-18", "parts": [["18a", 7], ["18b", 7], ["18c", 7], ["18d", 6]]}, {"n": "19", "title": "Yordam berdi, uçraşdi", "topic": "فَاعَلَ · قَدْ", "href": "k3dars19.html", "id": "madina3-19", "parts": [["19a", 7], ["19b", 7], ["19c", 7]]}, {"n": "20", "title": "Gapirdi, örgandi", "topic": "تَفَعَّلَ", "href": "k3dars20.html", "id": "madina3-20", "parts": [["20a", 7], ["20b", 7], ["20c", 7]]}, {"n": "21", "title": "Hamkorlik qilişdi", "topic": "تَفَاعَلَ · بَدَلٌ", "href": "k3dars21.html", "id": "madina3-21", "parts": [["21a", 7], ["21b", 7], ["21c", 7]]}, {"n": "22", "title": "Sindi, oçildi", "topic": "اِنْفَعَلَ", "href": "k3dars22.html", "id": "madina3-22", "parts": [["22a", 7], ["22b", 7], ["22c", 7]]}, {"n": "23", "title": "Kutdi, tingladi", "topic": "اِفْتَعَلَ", "href": "k3dars23.html", "id": "madina3-23", "parts": [["23a", 7], ["23b", 7], ["23c", 7]]}, {"n": "24", "title": "Qizardi, sarğaydi", "topic": "اِفْعَلَّ", "href": "k3dars24.html", "id": "madina3-24", "parts": [["24a", 7], ["24b", 7], ["24c", 7]]}, {"n": "25", "title": "Istafʼala bobi, «uçun» va «unday bölsa»", "topic": "اِسْتَفْعَلَ", "href": "k3dars25.html", "id": "madina3-25", "parts": [["25a", 7], ["25b", 7], ["25c", 7], ["25d", 7]]}, {"n": "26", "title": "Tört harfli feʼllar", "topic": "تَرْجَمَ", "href": "k3dars26.html", "id": "madina3-26", "parts": [["26a", 7], ["26b", 7], ["26c", 7], ["26d", 7]]}, {"n": "27", "title": "Olmoşlar", "topic": "ajralgan va qöşilgan olmoşlar", "href": "k3dars27.html", "id": "madina3-27", "parts": [["27a", 7], ["27b", 7], ["27c", 7]]}, {"n": "28", "title": "Masdar (harakat nomi) töldiruvçi bölib kelganda", "topic": "masdar bilan kuçaytiriş", "href": "k3dars28.html", "id": "madina3-28", "parts": [["28a", 7], ["28b", 7], ["28c", 7]]}, {"n": "29", "title": "Sababni bildiruvçi masdar (harakat nomi)", "topic": "sabab bildiruvçi masdar", "href": "k3dars29.html", "id": "madina3-29", "parts": [["29a", 7], ["29b", 7], ["29c", 7]]}, {"n": "30", "title": "Nimaning miqdori? (tamyiz)", "topic": "son · ölçov · كَمْ", "href": "k3dars30.html", "id": "madina3-30", "parts": [["30a", 7], ["30b", 7], ["30c", 7]]}, {"n": "31", "title": "Hol — qanday holatda?", "topic": "holat bildiruvçi söz", "href": "k3dars31.html", "id": "madina3-31", "parts": [["31a", 7], ["31b", 7], ["31c", 7], ["31d", 6]]}, {"n": "32", "title": "Istisno — …dan boşqa", "topic": "إِلَّا", "href": "k3dars32.html", "id": "madina3-32", "parts": [["32a", 7], ["32b", 7], ["32c", 7], ["32d", 6]]}, {"n": "33", "title": "Taʼkid nuni — albatta qilaman", "topic": "ـَنَّ", "href": "k3dars33.html", "id": "madina3-33", "parts": [["33a", 7], ["33b", 7], ["33c", 7], ["33d", 6]]}, {"n": "34", "title": "Tanvin olmaydigan otlar", "topic": "mamnuʼ min as-sarf", "href": "k3dars34.html", "id": "madina3-34", "parts": [["34a", 7], ["34b", 7], ["34c", 7], ["34d", 7]]}]}], "covers": {"1": "<svg class=\"cover\" viewBox=\"0 0 600 840\" role=\"img\" aria-label=\"Arab tili · 1-kitob\">\n  <defs>\n    <linearGradient id=\"g1\" x1=\"0\" y1=\"0\" x2=\"0.4\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0d3a30\"/><stop offset=\"1\" stop-color=\"#1f6f5c\"/></linearGradient>\n    <pattern id=\"stars1\" width=\"60\" height=\"60\" patternUnits=\"userSpaceOnUse\">\n      <g fill=\"none\" stroke=\"#e8c77a\" stroke-opacity=\".16\" stroke-width=\"1.2\">\n        <rect x=\"15\" y=\"15\" width=\"30\" height=\"30\"/><rect x=\"15\" y=\"15\" width=\"30\" height=\"30\" transform=\"rotate(45 30 30)\"/>\n      </g>\n    </pattern>\n  </defs>\n  <rect width=\"600\" height=\"840\" rx=\"28\" fill=\"url(#g1)\"/>\n  <rect width=\"600\" height=\"840\" rx=\"28\" fill=\"url(#stars1)\"/>\n  <rect x=\"28\" y=\"28\" width=\"544\" height=\"784\" rx=\"18\" fill=\"none\" stroke=\"#e8c77a\" stroke-opacity=\".55\" stroke-width=\"2\"/>\n  <g transform=\"translate(300 330)\">\n    <circle r=\"150\" fill=\"#0d3a30\" fill-opacity=\".72\" stroke=\"#e8c77a\" stroke-width=\"2.5\"/>\n    <g fill=\"none\" stroke=\"#e8c77a\" stroke-width=\"2\"><rect x=\"-118\" y=\"-118\" width=\"236\" height=\"236\"/><rect x=\"-118\" y=\"-118\" width=\"236\" height=\"236\" transform=\"rotate(45)\"/></g>\n    <circle r=\"96\" fill=\"#0d3a30\" stroke=\"#e8c77a\" stroke-opacity=\".6\"/>\n    <text y=\"22\" text-anchor=\"middle\" font-family=\"Noto Naskh Arabic, Amiri, Geeza Pro, serif\" font-size=\"64\" font-weight=\"600\" fill=\"#f6efe0\" direction=\"rtl\">العَرَبِيَّة</text>\n  </g>\n  <text x=\"300\" y=\"560\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"20\" font-weight=\"600\" letter-spacing=\"4\" fill=\"#e8c77a\">MADINA METODI ASOSIDA</text>\n  <text x=\"300\" y=\"640\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"68\" font-weight=\"700\" fill=\"#f6efe0\">Arab tili</text>\n  <rect x=\"240\" y=\"672\" width=\"120\" height=\"44\" rx=\"22\" fill=\"#e8c77a\"/>\n  <text x=\"300\" y=\"702\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#0d3a30\">1-kitob</text>\n  <text x=\"300\" y=\"772\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"18\" fill=\"#f6efe0\" fill-opacity=\".75\">Özbek tilida · ovozli darslar</text>\n</svg>", "2": "<svg class=\"mini\" viewBox=\"0 0 600 840\" role=\"img\" aria-label=\"Arab tili · 2-kitob\">\n  <defs>\n    <linearGradient id=\"g2\" x1=\"0\" y1=\"0\" x2=\"0.4\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1d3557\"/><stop offset=\"1\" stop-color=\"#5b6470\"/></linearGradient>\n    <pattern id=\"stars2\" width=\"60\" height=\"60\" patternUnits=\"userSpaceOnUse\">\n      <g fill=\"none\" stroke=\"#e8c77a\" stroke-opacity=\".16\" stroke-width=\"1.2\">\n        <rect x=\"15\" y=\"15\" width=\"30\" height=\"30\"/><rect x=\"15\" y=\"15\" width=\"30\" height=\"30\" transform=\"rotate(45 30 30)\"/>\n      </g>\n    </pattern>\n  </defs>\n  <rect width=\"600\" height=\"840\" rx=\"28\" fill=\"url(#g2)\"/>\n  <rect width=\"600\" height=\"840\" rx=\"28\" fill=\"url(#stars2)\"/>\n  <rect x=\"28\" y=\"28\" width=\"544\" height=\"784\" rx=\"18\" fill=\"none\" stroke=\"#e8c77a\" stroke-opacity=\".55\" stroke-width=\"2\"/>\n  <g transform=\"translate(300 330)\">\n    <circle r=\"150\" fill=\"#1d3557\" fill-opacity=\".72\" stroke=\"#e8c77a\" stroke-width=\"2.5\"/>\n    <g fill=\"none\" stroke=\"#e8c77a\" stroke-width=\"2\"><rect x=\"-118\" y=\"-118\" width=\"236\" height=\"236\"/><rect x=\"-118\" y=\"-118\" width=\"236\" height=\"236\" transform=\"rotate(45)\"/></g>\n    <circle r=\"96\" fill=\"#1d3557\" stroke=\"#e8c77a\" stroke-opacity=\".6\"/>\n    <text y=\"22\" text-anchor=\"middle\" font-family=\"Noto Naskh Arabic, Amiri, Geeza Pro, serif\" font-size=\"64\" font-weight=\"600\" fill=\"#f6efe0\" direction=\"rtl\">العَرَبِيَّة</text>\n  </g>\n  <text x=\"300\" y=\"560\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"20\" font-weight=\"600\" letter-spacing=\"4\" fill=\"#e8c77a\">MADINA METODI ASOSIDA</text>\n  <text x=\"300\" y=\"640\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"68\" font-weight=\"700\" fill=\"#f6efe0\">Arab tili</text>\n  <rect x=\"240\" y=\"672\" width=\"120\" height=\"44\" rx=\"22\" fill=\"#e8c77a\"/>\n  <text x=\"300\" y=\"702\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#1d3557\">2-kitob</text>\n  <text x=\"300\" y=\"772\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"18\" fill=\"#f6efe0\" fill-opacity=\".75\">Özbek tilida · ovozli darslar</text>\n</svg>", "3": "<svg class=\"mini\" viewBox=\"0 0 600 840\" role=\"img\" aria-label=\"Arab tili · 3-kitob\">\n  <defs>\n    <linearGradient id=\"g3\" x1=\"0\" y1=\"0\" x2=\"0.4\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6b2737\"/><stop offset=\"1\" stop-color=\"#5b6470\"/></linearGradient>\n    <pattern id=\"stars3\" width=\"60\" height=\"60\" patternUnits=\"userSpaceOnUse\">\n      <g fill=\"none\" stroke=\"#e8c77a\" stroke-opacity=\".16\" stroke-width=\"1.2\">\n        <rect x=\"15\" y=\"15\" width=\"30\" height=\"30\"/><rect x=\"15\" y=\"15\" width=\"30\" height=\"30\" transform=\"rotate(45 30 30)\"/>\n      </g>\n    </pattern>\n  </defs>\n  <rect width=\"600\" height=\"840\" rx=\"28\" fill=\"url(#g3)\"/>\n  <rect width=\"600\" height=\"840\" rx=\"28\" fill=\"url(#stars3)\"/>\n  <rect x=\"28\" y=\"28\" width=\"544\" height=\"784\" rx=\"18\" fill=\"none\" stroke=\"#e8c77a\" stroke-opacity=\".55\" stroke-width=\"2\"/>\n  <g transform=\"translate(300 330)\">\n    <circle r=\"150\" fill=\"#6b2737\" fill-opacity=\".72\" stroke=\"#e8c77a\" stroke-width=\"2.5\"/>\n    <g fill=\"none\" stroke=\"#e8c77a\" stroke-width=\"2\"><rect x=\"-118\" y=\"-118\" width=\"236\" height=\"236\"/><rect x=\"-118\" y=\"-118\" width=\"236\" height=\"236\" transform=\"rotate(45)\"/></g>\n    <circle r=\"96\" fill=\"#6b2737\" stroke=\"#e8c77a\" stroke-opacity=\".6\"/>\n    <text y=\"22\" text-anchor=\"middle\" font-family=\"Noto Naskh Arabic, Amiri, Geeza Pro, serif\" font-size=\"64\" font-weight=\"600\" fill=\"#f6efe0\" direction=\"rtl\">العَرَبِيَّة</text>\n  </g>\n  <text x=\"300\" y=\"560\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"20\" font-weight=\"600\" letter-spacing=\"4\" fill=\"#e8c77a\">MADINA METODI ASOSIDA</text>\n  <text x=\"300\" y=\"640\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"68\" font-weight=\"700\" fill=\"#f6efe0\">Arab tili</text>\n  <rect x=\"240\" y=\"672\" width=\"120\" height=\"44\" rx=\"22\" fill=\"#e8c77a\"/>\n  <text x=\"300\" y=\"702\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"22\" font-weight=\"700\" fill=\"#6b2737\">3-kitob</text>\n  <text x=\"300\" y=\"772\" text-anchor=\"middle\" font-family=\"Inter, system-ui, sans-serif\" font-size=\"18\" fill=\"#f6efe0\" fill-opacity=\".75\">Özbek tilida · ovozli darslar</text>\n</svg>"}};
+const { books, covers } = DATA;
+// Book colours come from the covers; dark mode needs lighter tones of them to stay readable.
+const DARK = { "#1f6f5c": "#5cc2a4", "#1d3557": "#8db4e8", "#6b2737": "#e7a0ae" };
+if (matchMedia("(prefers-color-scheme: dark)").matches) books.forEach((b) => { b.color = DARK[b.color] || b.color; });
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const AR = /[؀-ۿ](?:[؀-ۿ\s·]*[؀-ۿ])?/g;
+const mixed = (t) => esc(t).replace(AR, (m) => `<span class="ar" lang="ar">${m}</span>`);
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+// Progress comes from what the lesson pages store: "<lesson id>:<part id>" holds the answers of one part.
+const progress = (l) => {
+  const done = l.parts.filter(([pid, n]) => Object.keys(read(`${l.id}:${pid}`, {})).length >= n).length;
+  const started = l.parts.some(([pid]) => localStorage.getItem(`${l.id}:${pid}`));
+  return { done, total: l.parts.length, started, complete: done === l.parts.length };
+};
+const all = books.flatMap((b) => b.lessons.map((l) => ({ ...l, book: b })));
+const last = read("madina:last", null);
+const lastLesson = last && all.find((l) => l.href === last.page);
+// No history yet: start at the first lesson not finished.
+const current = lastLesson || all.find((l) => !progress(l).complete) || all[0];
+const lessonLabel = (l) => (l.book.key === "prep" ? "Tayyorlov" : `${l.book.name} · ${l.n}-dars`);
+
+function stats() {
+  const st = { xp: 0, days: [], goal: 3, ...read("madina:stats", {}) };
+  const weekStart = new Date(); weekStart.setHours(0, 0, 0, 0); weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+  const thisWeek = st.days.filter((k) => new Date(`${k}T12:00`) >= weekStart).length;
+  $("stats").innerHTML = `<span class="pill" title="Tajriba ballari"><i aria-hidden="true">★</i>${st.xp} XP</span>
+    <span class="pill" title="Bu haftada öqilgan kunlar / maqsad"><i aria-hidden="true">◷</i>${thisWeek}/${st.goal} kun</span>`;
+}
+
+function hero() {
+  const p = progress(current);
+  const total = all.length, finished = all.filter((l) => progress(l).complete).length;
+  const verb = lastLesson ? (p.complete ? "Takrorlaş" : "Davom etiş") : "Boşlaş";
+  const html = `<section class="hero" aria-label="${verb}">
+      <p class="k">${lastLesson ? "Siz şu yerda töxtagansiz" : "Birinçi qadam"}</p>
+      <h1>${mixed(current.title)}</h1>
+      <p>${esc(lessonLabel(current))} · ${p.done}/${p.total} qism</p>
+      <div class="row"><div class="bar" aria-hidden="true"><span style="width:${(p.done / p.total) * 100}%"></span></div>
+        <a class="go" href="${esc(current.href)}">${verb} <span aria-hidden="true">→</span></a></div>
+      <div class="overall"><span>Butun kurs</span><span>${finished} / ${total} dars tugallandi</span></div>
+    </section>`;
+  $("hero").innerHTML = html;
+  $("hero2").innerHTML = html;
+}
+
+let tab = new URLSearchParams(location.hash.slice(1)).get("kitob") || current.book.key;
+if (!books.some((b) => b.key === tab)) tab = books[0].key;
+
+function tabs() {
+  $("tabs").innerHTML = books.map((b) => {
+    const fin = b.lessons.filter((l) => progress(l).complete).length;
+    return `<button class="tab" role="tab" id="tab-${b.key}" aria-controls="list" aria-selected="${b.key === tab}" data-tab="${b.key}">
+      <b>${esc(b.name)}</b><small>${b.key === "prep" ? "28 harf" : `${fin}/${b.lessons.length}`}</small></button>`;
+  }).join("");
+}
+
+const ring = (p) => {
+  const r = 20, c = 2 * Math.PI * r, f = p.complete ? 1 : p.done / p.total;
+  return `<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--line)" stroke-width="3"/>
+    ${f ? `<circle cx="23" cy="23" r="${r}" fill="none" stroke="var(--book)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c * f} ${c}"/>` : ""}</svg>`;
+};
+const kind = (l) => (/^Takrorlaş/.test(l.title) ? "Takror" : /^Sinov/.test(l.title) ? "Sinov" : "");
+const highlight = (html, q) => (q ? html.replace(/>([^<]+)</g, (m, t) => `>${t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"), "<mark>$1</mark>")}<`) : html);
+
+function row(l, q = "") {
+  const p = progress(l);
+  const k = kind(l);
+  const state = p.complete ? "Tugallandi" : p.started ? `${p.done}/${p.total} qism` : `<b aria-hidden="true">›</b>`;
+  const label = `${lessonLabel(l)}: ${l.title}. ${p.complete ? "Tugallandi" : p.started ? `${p.done} / ${p.total} qism` : "Boşlanmagan"}`;
+  const body = `<span class="text"><span class="name">${mixed(l.title)}${k ? `<span class="chip">${k}</span>` : ""}</span><span class="topic">${mixed(l.topic)}</span></span>`;
+  return `<a class="lesson${p.complete ? " done" : ""}${l === current ? " current" : ""}" href="${esc(l.href)}" aria-label="${esc(label)}" style="--book:${l.book.color}">
+    <span class="ring">${ring(p)}<span class="n">${p.complete ? "✓" : esc(l.n)}</span></span>
+    ${q ? highlight(body, q) : body}<span class="state">${state}</span></a>`;
+}
+
+// Search ignores harakat and case, so «kitob», «kitab» and كتاب all find their lesson.
+const fold = (s) => s.toLowerCase().normalize("NFKD").replace(/[ً-ٰٟـ̀-ͯ]/g, "").replace(/[ʼ'ʻ`]/g, "");
+const matches = (l, q) => fold(`${l.title} ${l.topic} ${l.n}-dars`).includes(q);
+
+function list() {
+  const raw = $("q").value.trim();
+  const q = fold(raw);
+  $("clear").hidden = !raw;
+  if (q) {
+    const found = books.map((b) => ({ b, ls: b.lessons.filter((l) => matches({ ...l, book: b }, q)) })).filter((x) => x.ls.length);
+    $("list").innerHTML = found.length
+      ? found.map(({ b, ls }) => `<h3 class="group">${esc(b.name)} · ${ls.length} ta dars</h3><div class="list">${ls.map((l) => row(all.find((a) => a.href === l.href), /[؀-ۿ]/.test(raw) ? "" : raw)).join("")}</div>`).join("")
+      : `<p class="empty">«${esc(raw)}» böyiça hech narsa topilmadi.</p>`;
+    return;
+  }
+  const b = books.find((x) => x.key === tab);
+  document.documentElement.style.setProperty("--book", b.color);
+  const ls = all.filter((l) => l.book === b);
+  const fin = ls.filter((l) => progress(l).complete).length;
+  const head = b.key === "prep"
+    ? `<div class="bookhead"><div><h2>Tayyorlov: harflar va öqiş</h2><p>Kitobda yöq, biz qöşdik. Arab yozuvini bilmasangiz, şu yerdan boşlang.</p></div></div>`
+    : `<div class="bookhead"><div class="cv">${covers[b.key.slice(1)]}</div><div><h2>${esc(b.name)} · ${ls.length} ta dars</h2>
+        <p>${fin} ta dars tugallandi</p><div class="meter" aria-hidden="true"><span style="width:${(fin / ls.length) * 100}%"></span></div></div></div>`;
+  $("list").innerHTML = `${head}<div class="list">${ls.map((l) => row(l)).join("")}</div>`;
+  $("bigcover").innerHTML = covers[b.key === "prep" ? "1" : b.key.slice(1)];
+}
+
+$("tabs").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-tab]");
+  if (!t) return;
+  tab = t.dataset.tab;
+  history.replaceState(null, "", `#kitob=${tab}`);
+  $("q").value = "";
+  tabs(); list();
+});
+$("tabs").addEventListener("keydown", (e) => {
+  if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  const i = books.findIndex((b) => b.key === tab) + (e.key === "ArrowRight" ? 1 : -1);
+  const b = books[(i + books.length) % books.length];
+  $(`tab-${b.key}`).click();
+  $(`tab-${b.key}`).focus();
+});
+$("q").addEventListener("input", list);
+$("clear").addEventListener("click", () => { $("q").value = ""; list(); $("q").focus(); });
+
+stats(); hero(); tabs(); list();
+// Back from a lesson: show its book with the lesson in view.
+if (lastLesson) document.querySelector(".lesson.current")?.scrollIntoView({ block: "center" });
+</script>
+</body>
+</html>
